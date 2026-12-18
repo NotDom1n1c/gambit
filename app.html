@@ -325,6 +325,29 @@ button{font-family:var(--font-body)}
   .topbar{padding:0 14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ot-head{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.ot-sub{font-size:13px;color:var(--ivory-dim);margin:6px 0 0;max-width:520px}
+.ot-side{display:flex;border:1px solid var(--line)}
+.ot-side button{font:500 12px var(--font-mono);padding:7px 12px;background:none;border:0;color:var(--ivory-dim);cursor:pointer}
+.ot-side button.sel{background:var(--ivory);color:var(--panel)}
+.ot-leak{margin:14px 0 4px;font-size:13.5px}
+.ot-leak b{color:var(--red)}
+.ot-leak a{color:var(--ivory);text-decoration:underline;cursor:pointer}
+.ot-body{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:22px;margin-top:12px;align-items:start}
+@media (max-width:760px){.ot-body{grid-template-columns:1fr}}
+.ot-path{font:500 12.5px var(--font-mono);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.ot-path span{padding:3px 6px;border:1px solid var(--line);cursor:pointer}
+.ot-path span:hover,.ot-table tr.r:hover td{background:var(--green-soft)}
+.ot-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.ot-table th{font:500 10.5px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ivory-faint);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ot-table td{padding:8px;border-bottom:1px solid var(--line)}
+.ot-table tr.r{cursor:pointer}
+.ot-table td.mv{font:600 14px var(--font-mono)}
+.ot-bar{display:flex;height:9px;min-width:120px;border:1px solid var(--line)}
+.ot-bar i{display:block;height:100%}
+.ot-bar .w{background:var(--green)} .ot-bar .d{background:var(--ivory-faint)} .ot-bar .l{background:var(--red)}
+.ot-table tr.bad td.sc{color:var(--red);font-weight:700}
+.ot-empty{font-size:13px;color:var(--ivory-faint);padding:12px 4px}
 </style>
 </head>
 <body>
@@ -612,6 +635,22 @@ button{font-family:var(--font-body)}
           <div class="card"><div class="setup-label" style="margin-top:0">Blitz rating</div><canvas id="ch-blitz" width="440" height="150"></canvas></div>
           <div class="card"><div class="setup-label" style="margin-top:0">Puzzle rating</div><canvas id="ch-puzzle" width="440" height="150"></canvas></div>
         </div>
+        <div class="card ot-card" style="margin-top:16px">
+          <div class="ot-head">
+            <div><div class="setup-label" style="margin-top:0">Your openings</div>
+            <p class="ot-sub">Built only from your own standard games. Every row is a move that was played in this position: how often, and how it went for you.</p></div>
+            <div class="ot-side" id="ot-side"><button data-c="w" class="sel">As White</button><button data-c="b">As Black</button></div>
+          </div>
+          <div class="ot-leak" id="ot-leak"></div>
+          <div class="ot-body">
+            <div class="ot-board" id="board-tree"></div>
+            <div class="ot-list">
+              <div class="ot-path" id="ot-path"></div>
+              <table class="ot-table"><thead><tr><th>Move</th><th>Games</th><th>Result for you</th><th>Score</th></tr></thead><tbody id="ot-rows"></tbody></table>
+              <div class="ot-empty" id="ot-empty"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -693,6 +732,6 @@ button{font-family:var(--font-body)}
 
 <script src="engine.js?v=7"></script>
 <script src="puzzles.js?v=7"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

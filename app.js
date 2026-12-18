@@ -1241,7 +1241,85 @@ function renderInsights() {
   $("ins-fav").textContent = fav ? fav[0] : "—";
   drawChart("ch-blitz", S.ratingHist.blitz.slice(-40), "#3f6b35");
   drawChart("ch-puzzle", S.puzzleHist.slice(-40), "#a8832f");
+  renderOpeningTree();
 }
+
+/* ================= YOUR OPENING TREE =================
+   A tree of the first moves of your own standard games: per move how often it came up and your
+   score after it. The weakest branch with enough games is pointed out ("where you go wrong"). */
+const OT = { side: "w", path: [], board: null };
+const OT_PLIES = 14;
+function buildOpeningTree(side) {
+  const root = { n: 0, w: 0, d: 0, l: 0, kids: new Map() };
+  for (const g of S.games) {
+    if (g.color !== side || g.variant !== "standard" || (g.startFen && g.startFen !== START_FEN) || !g.sans) continue;
+    let node = root;
+    const add = n => { n.n++; n[g.result]++; };
+    add(node);
+    for (let i = 0; i < Math.min(OT_PLIES, g.sans.length); i++) {
+      const san = g.sans[i];
+      if (!node.kids.has(san)) node.kids.set(san, { san, uci: g.moves[i], n: 0, w: 0, d: 0, l: 0, kids: new Map() });
+      node = node.kids.get(san);
+      add(node);
+    }
+  }
+  return root;
+}
+const otScore = n => (n.w + n.d * 0.5) / n.n;
+function otWeakest(root, side) {
+  // deepest-first worst line where at least 3 games went through and it was YOUR move that led there
+  let worst = null;
+  (function walk(node, path) {
+    for (const k of node.kids.values()) {
+      const p = path.concat(k.san);
+      const mine = (p.length % 2 === 1) === (side === "w");
+      if (k.n >= 3 && mine && (!worst || otScore(k) < otScore(worst.node) || (otScore(k) === otScore(worst.node) && k.n > worst.node.n))) worst = { node: k, path: p };
+      walk(k, p);
+    }
+  })(root, []);
+  return worst && otScore(worst.node) < 0.5 ? worst : null;
+}
+function otLine(path) {
+  return path.map((s, i) => (i % 2 === 0 ? (i / 2 + 1) + "." : "") + s).join(" ");
+}
+function renderOpeningTree() {
+  if (!$("ot-rows")) return;
+  if (!OT.board) OT.board = Board("board-tree");
+  const root = buildOpeningTree(OT.side);
+  let node = root, ok = [];
+  for (const san of OT.path) { const k = node.kids.get(san); if (!k) break; node = k; ok.push(san); }
+  OT.path = ok;
+  // board at this point of the tree
+  const g = new Game(START_FEN); let last = null;
+  for (const san of OT.path) {
+    const m = g.legalMoves().find(x => g.san(x) === san); if (!m) break;
+    g.make(m); last = [m.f, m.t];
+  }
+  OT.board.flip(OT.side === "b"); OT.board.set(g, last); OT.board.lock();
+  document.querySelectorAll("#ot-side button").forEach(b => b.classList.toggle("sel", b.dataset.c === OT.side));
+  $("ot-path").innerHTML = `<span data-i="0">Start</span>` + OT.path.map((s, i) => `<span data-i="${i + 1}">${(i % 2 === 0 ? (i / 2 + 1) + ". " : "") + s}</span>`).join("");
+  $("ot-path").querySelectorAll("span").forEach(sp => sp.onclick = () => { OT.path = OT.path.slice(0, +sp.dataset.i); renderOpeningTree(); });
+  const kids = [...node.kids.values()].sort((a, b) => b.n - a.n);
+  $("ot-rows").innerHTML = kids.map(k => {
+    const sc = otScore(k);
+    return `<tr class="r ${k.n >= 3 && sc < 0.4 ? "bad" : ""}" data-san="${k.san}"><td class="mv">${k.san}</td><td>${k.n}</td>
+      <td><div class="ot-bar"><i class="w" style="width:${k.w / k.n * 100}%"></i><i class="d" style="width:${k.d / k.n * 100}%"></i><i class="l" style="width:${k.l / k.n * 100}%"></i></div></td>
+      <td class="sc">${Math.round(sc * 100)}%</td></tr>`;
+  }).join("");
+  $("ot-rows").querySelectorAll("tr.r").forEach(tr => tr.onclick = () => { OT.path.push(tr.dataset.san); renderOpeningTree(); });
+  const total = root.n;
+  $("ot-empty").textContent = total === 0 ? `No standard games as ${OT.side === "w" ? "White" : "Black"} yet. Play a few bot games and your tree grows here.`
+    : kids.length === 0 ? "No games went further than this (the tree keeps the first " + OT_PLIES / 2 + " moves)." : "";
+  const weak = otWeakest(root, OT.side);
+  $("ot-leak").innerHTML = weak
+    ? `Where you go wrong: after <b>${otLine(weak.path)}</b> you score ${Math.round(otScore(weak.node) * 100)}% in ${weak.node.n} games. <a id="ot-go">Show it</a>`
+    : total >= 3 ? "No weak line yet: no move of yours with 3+ games scores under 50%." : "";
+  if ($("ot-go")) $("ot-go").onclick = () => { OT.path = weak.path.slice(); renderOpeningTree(); };
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("#ot-side button");
+  if (b) { OT.side = b.dataset.c; OT.path = []; renderOpeningTree(); }
+});
 
 /* ================= SETTINGS ================= */
 function renderSettings() {
