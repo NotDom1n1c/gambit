@@ -11,4 +11,4 @@ labels:
 images:
   - name: app-image
     newName: ghcr.io/notdom1n1c/gambit
-    newTag: sha-f7bbe7a
+    newTag: sha-30cbc43
