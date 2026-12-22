@@ -19,7 +19,7 @@
   --paper:#efe9dc; --paper-2:#e6dece; --paper-3:#d8cfbc; --paper-4:#cbc1ab;
   --panel:#f6f1e6; --panel-2:#f6f1e6;
   --line:rgba(22,21,15,.13); --line-strong:rgba(22,21,15,.3);
-  --ivory:#16150f; --ivory-dim:#57534a; --ivory-faint:#8a8475;
+  --ivory:#16150f; --ivory-dim:#57534a; --ivory-faint:#666052;
   --gold:#a8832f; --gold-soft:rgba(201,164,92,.2);          /* brass */
   --green:#3f6b35; --green-hi:#4f8243; --green-soft:rgba(63,107,53,.12);
   --platinum:#6f7480; --diamond:#3d7f93; --diamond-soft:rgba(61,127,147,.12);
@@ -29,7 +29,7 @@
   --font-mono:"Martian Mono",ui-monospace,monospace;
 }
 .topbar,.sidebar{
-  --ivory:#efe9dc; --ivory-dim:#a7a193; --ivory-faint:#6f6a5e;
+  --ivory:#efe9dc; --ivory-dim:#a7a193; --ivory-faint:#9a9486;
   --line:rgba(239,233,220,.12); --line-strong:rgba(239,233,220,.24);
   --panel:#1a1b17; --gold:#c9a45c; --green:#9cc47f;
 }
@@ -51,7 +51,7 @@ button{font-family:var(--font-body)}
   background:var(--ink);color:var(--ivory);flex-shrink:0;border-bottom:1px solid #000;
 }
 .logo{
-  font-family:var(--font-display);font-size:21px;font-weight:900;letter-spacing:.08em;color:var(--ivory);
+  font-family:var(--font-display);font-size:21px;font-weight:900;color:var(--ivory);
   text-decoration:none;display:flex;align-items:center;gap:10px;
 }
 .logo img{width:28px;height:28px;filter:drop-shadow(0 0 8px rgba(239,233,220,.2))}
@@ -60,7 +60,7 @@ button{font-family:var(--font-body)}
 .stat-pill{
   display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:2px;
   border:1px solid var(--line);color:var(--ivory-dim);white-space:nowrap;
-  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  font-family:var(--font-body);font-size:14px;
 }
 .stat-pill b{color:var(--ivory);font-weight:500;letter-spacing:0}
 .stat-pill.free{color:var(--green);border-color:rgba(156,196,127,.35)}
@@ -78,12 +78,12 @@ button{font-family:var(--font-body)}
   background:transparent;border:0;border-left:3px solid transparent;color:var(--ivory-dim);font-size:14px;font-weight:500;
   cursor:pointer;text-align:left;transition:.15s;width:100%;
 }
-.snav .ic{width:20px;text-align:center;font-size:16px;color:var(--ivory-faint);transition:.15s}
+.snav .ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;height:20px;flex-shrink:0;width:20px;text-align:center;font-size:16px;color:var(--ivory-faint);transition:.15s}
 .snav:hover{background:rgba(239,233,220,.04);color:var(--ivory)}
 .snav.on{border-left-color:var(--gold);color:var(--ivory);background:rgba(201,164,92,.1)}
 .snav.on .ic{color:var(--gold)}
 .snav .lock{margin-left:auto;font-size:11px;color:var(--ivory-faint)}
-.side-note{margin-top:auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;color:var(--ivory-faint);padding:14px 20px;line-height:1.7}
+.side-note{margin-top:auto;font-family:var(--font-body);font-size:14px;color:var(--ivory-faint);padding:14px 20px;line-height:1.7}
 .side-note a{color:var(--gold);text-decoration:none}
 
 .main{flex:1;overflow-y:auto;padding:34px clamp(16px,3vw,44px) 70px;background:var(--paper)}
@@ -108,7 +108,7 @@ button{font-family:var(--font-body)}
 .btn-sm{padding:7px 14px;font-size:13px}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .tag{
-  display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  display:inline-block;font-family:var(--font-body);font-size:14px;
   padding:3px 8px;border-radius:2px;border:1px solid var(--line-strong);color:var(--ivory-dim);
 }
 .tag.gold{color:var(--gold);border-color:rgba(168,131,47,.5);background:var(--gold-soft)}
@@ -163,7 +163,8 @@ button{font-family:var(--font-body)}
 .bot-card{background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:16px 10px 14px;text-align:center;cursor:pointer;transition:.15s;position:relative}
 .bot-card:hover{border-color:var(--ivory);transform:translateY(-2px)}
 .bot-card.sel{border-color:var(--gold);background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold)}
-.bot-card .face{width:46px;height:46px;border-radius:2px;margin:0 auto 9px;font-size:24px;display:grid;place-items:center;background:var(--ink);color:#efe9dc}
+.bot-card .face{width:46px;height:46px;border-radius:2px;margin:0 auto 9px;font-size:24px;display:grid;place-items:center;background:#4e6b45;color:#efe9dc}
+.face img{width:78%;height:78%;display:block}
 .bot-card b{display:block;font-size:14px}
 .bot-card small{color:var(--ivory-faint);font-size:11.5px}
 .bot-card .locked-ov{position:absolute;inset:0;border-radius:2px;background:rgba(239,233,220,.8);display:grid;place-items:center;font-size:11px;color:var(--gold);font-weight:600}
@@ -171,11 +172,11 @@ button{font-family:var(--font-body)}
 .opt{padding:7px 14px;border-radius:2px;font-family:var(--font-mono);font-size:12px;background:var(--paper);border:1px solid var(--line-strong);color:var(--ivory-dim);cursor:pointer;transition:.15s}
 .opt:hover{border-color:var(--ivory);color:var(--ivory)}
 .opt.sel{border-color:var(--ivory);color:var(--paper);background:var(--ivory)}
-.setup-label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory-faint);margin-top:22px}
+.setup-label{font-family:var(--font-body);font-size:14px;color:var(--ivory-faint);margin-top:22px}
 
 .game-layout{display:grid;grid-template-columns:minmax(300px,580px) minmax(240px,1fr);gap:30px;align-items:start}
 .player-bar{display:flex;align-items:center;gap:12px;padding:12px 2px}
-.player-bar .face{width:36px;height:36px;border-radius:2px;background:var(--ink);color:#efe9dc;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.player-bar .face{width:36px;height:36px;border-radius:2px;background:#4e6b45;color:#efe9dc;display:grid;place-items:center;font-size:18px;flex-shrink:0}
 .player-bar b{font-size:14px}
 .player-bar small{color:var(--ivory-faint);font-size:11.5px;display:block}
 .clock{
@@ -200,14 +201,14 @@ button{font-family:var(--font-body)}
 /* ---------- puzzle panels ---------- */
 .puz-layout{display:grid;grid-template-columns:minmax(300px,540px) minmax(240px,1fr);gap:30px;align-items:start}
 .puz-meta .big-num{font-family:var(--font-display);font-size:48px;font-weight:900;line-height:1}
-.puz-meta .lbl{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory-faint)}
+.puz-meta .lbl{font-family:var(--font-body);font-size:14px;color:var(--ivory-faint)}
 .puz-feedback{font-size:15px;min-height:22px;margin-top:10px;font-weight:600}
 .puz-feedback.good{color:var(--green)}
 .puz-feedback.bad{color:var(--red)}
 .streak-flame{font-size:26px}
 .stat-row{display:flex;gap:24px;margin-top:14px;flex-wrap:wrap}
 .stat-row>div b{display:block;font-family:var(--font-display);font-size:28px;font-weight:900}
-.stat-row>div span{font-family:var(--font-mono);font-size:10px;color:var(--ivory-faint);letter-spacing:.06em;text-transform:uppercase}
+.stat-row>div span{font-family:var(--font-body);font-size:14px;color:var(--ivory-faint);}
 .rush-hud{display:flex;align-items:center;gap:18px;margin-bottom:16px;flex-wrap:wrap}
 .rush-hud .timer{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:32px;font-weight:500}
 .rush-hud .timer.low{color:var(--red)}
@@ -251,7 +252,7 @@ button{font-family:var(--font-body)}
 
 /* ---------- archive ---------- */
 .arch-table{width:100%;border-collapse:collapse;font-size:14px}
-.arch-table th{text-align:left;padding:10px 12px;font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ivory-faint);border-bottom:2px solid var(--ivory)}
+.arch-table th{text-align:left;padding:10px 12px;font-family:var(--font-body);font-size:14px;color:var(--ivory-faint);border-bottom:2px solid var(--ivory)}
 .arch-table td{padding:11px 12px;border-bottom:1px solid var(--line)}
 .arch-table tr.g{cursor:pointer;transition:.12s}
 .arch-table tr.g:hover{background:var(--paper-2)}
@@ -272,9 +273,9 @@ button{font-family:var(--font-body)}
 .mem-card .pr{font-size:12px;color:var(--ivory-faint);margin-bottom:12px}
 .mem-card ul{list-style:none;font-size:12px;color:var(--ivory-dim);flex:1;margin-bottom:14px}
 .mem-card ul li{padding:4px 0 4px 16px;position:relative}
-.mem-card ul li::before{content:"✓";position:absolute;left:0;color:var(--green)}
+.mem-card ul li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:4px;border:solid var(--green);border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .mem-card.cur{border-color:var(--gold)}
-.mem-card.cur .curtag{color:var(--gold);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.mem-card.cur .curtag{color:var(--gold);font-size:10.5px;font-weight:700;}
 
 /* ---------- review ---------- */
 .rev-list{max-height:340px;overflow-y:auto;font-size:13.5px}
@@ -339,7 +340,7 @@ button{font-family:var(--font-body)}
 .ot-path span{padding:3px 6px;border:1px solid var(--line);cursor:pointer}
 .ot-path span:hover,.ot-table tr.r:hover td{background:var(--green-soft)}
 .ot-table{width:100%;border-collapse:collapse;font-size:13.5px}
-.ot-table th{font:500 10.5px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ivory-faint);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ot-table th{font:500 14px var(--font-body);color:var(--ivory-faint);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 .ot-table td{padding:8px;border-bottom:1px solid var(--line)}
 .ot-table tr.r{cursor:pointer}
 .ot-table td.mv{font:600 14px var(--font-mono)}
@@ -348,6 +349,27 @@ button{font-family:var(--font-body)}
 .ot-bar .w{background:var(--green)} .ot-bar .d{background:var(--ivory-faint)} .ot-bar .l{background:var(--red)}
 .ot-table tr.bad td.sc{color:var(--red);font-weight:700}
 .ot-empty{font-size:13px;color:var(--ivory-faint);padding:12px 4px}
+.gboard{touch-action:manipulation}
+.gboard.is3d{display:block;background:#100f0c;touch-action:none}
+.gboard.is3d>.sq{display:none}
+.b3d-box{width:100%;height:100%}.b3d{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.view-tgl{display:inline-flex;border:1px solid var(--line-strong);margin-top:12px}
+.view-tgl button{font-size:14px;font-weight:600;padding:8px 18px;background:none;border:0;color:var(--ivory-dim);cursor:pointer}
+.view-tgl button.sel{background:var(--ivory);color:var(--panel)}
+.adv{display:block;width:100%;height:110px;cursor:pointer;margin:12px 0}
+#panel-play:has(#play-game:not([style*="none"])) .panel-head{display:none}
+#board-play,.game-layout .player-bar{max-width:min(100%,calc(100vh - 235px));margin-inline:auto}
+@media(max-width:900px){#board-play,.game-layout .player-bar{max-width:100%}}
+.rev-row{cursor:pointer}.rev-row:hover{background:var(--paper-2)}
+.friend-box{margin-top:14px;padding-top:14px;border-top:2px solid var(--ivory);font-size:15px}
+.friend-box p{margin-bottom:10px;color:var(--ivory-dim)}
+.friend-box input{width:100%;font-size:16px;padding:10px 2px;border:0;border-bottom:2px solid var(--ivory);background:none;color:var(--ivory);margin-bottom:12px;border-radius:0}
+.friend-box .row{display:flex;gap:8px;flex-wrap:wrap}
+#vol{width:min(320px,100%);accent-color:var(--ivory);margin-top:12px;height:28px}
+.setup-label{font-size:16px;font-weight:700;color:var(--ivory)}
+.player-bar small,.bot-card small,.swatch span{font-size:13.5px}
+.opt{font-family:var(--font-body);font-size:14.5px;font-weight:600}
+.stat-pill{font-family:var(--font-body);font-size:14px}
 </style>
 </head>
 <body>
@@ -357,42 +379,44 @@ button{font-family:var(--font-body)}
   <div class="topstats">
     <span class="stat-pill hide-m">Blitz <b id="top-blitz">800</b></span>
     <span class="stat-pill hide-m">Puzzles <b id="top-puzzle">800</b></span>
-    <span class="stat-pill free">✓ All features free</span>
+    <span class="stat-pill free">All features free</span>
   </div>
 </div>
 
 <div class="shell">
   <nav class="sidebar" id="sidebar">
-    <button class="snav on" data-p="play"><span class="ic">♟</span><span class="txt">Play bots</span></button>
-    <button class="snav" data-p="puzzles"><span class="ic">◉</span><span class="txt">Puzzles</span></button>
-    <button class="snav" data-p="rush"><span class="ic">⚡</span><span class="txt">Puzzle Rush</span></button>
-    <button class="snav" data-p="battle"><span class="ic">⚔</span><span class="txt">Puzzle Battle</span></button>
-    <button class="snav" data-p="drills"><span class="ic">♚</span><span class="txt">Endgame drills</span></button>
-    <button class="snav" data-p="vision"><span class="ic">◫</span><span class="txt">Vision trainer</span></button>
-    <button class="snav" data-p="learn"><span class="ic">✎</span><span class="txt">Learn</span></button>
-    <button class="snav" data-p="archive"><span class="ic">▣</span><span class="txt">Archive</span></button>
-    <button class="snav" data-p="insights"><span class="ic">◈</span><span class="txt">Insights</span></button>
-    <button class="snav" data-p="settings"><span class="ic">⚙</span><span class="txt">Settings</span></button>
-    <div class="side-note">Fully client-side demo.<br>Progress saved in your browser.<br><a href="index.html">← back to site</a></div>
+    <button class="snav on" data-p="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a3 3 0 0 1 1.8 5.4L15.5 16h-7l1.700-6.600A3 3 0 0 1 12 4ZM6 20h12v-2H6Z"/></svg><span class="txt">Play</span></button>
+    <button class="snav" data-p="puzzles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4ZM13 13h7v7h-7ZM13 4h7v7h-7ZM4 13h7v7H4Z"/></svg><span class="txt">Puzzles</span></button>
+    <button class="snav" data-p="rush"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM10 2h4M12 9v4l3 2"/></svg><span class="txt">Puzzle Rush</span></button>
+    <button class="snav" data-p="battle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 5h10l-2 3 2 3H5M19 4v16"/></svg><span class="txt">Puzzle Battle</span></button>
+    <button class="snav" data-p="drills"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20h12M7 17h10l1-9-4 3-2-5-2 5-4-3Z"/></svg><span class="txt">Endgame drills</span></button>
+    <button class="snav" data-p="vision"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><span class="txt">Vision trainer</span></button>
+    <button class="snav" data-p="learn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1ZM12 6v13"/></svg><span class="txt">Learn</span></button>
+    <button class="snav" data-p="archive"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v5H4ZM5 9v11h14V9M10 13h4"/></svg><span class="txt">Archive</span></button>
+    <button class="snav" data-p="insights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></svg><span class="txt">Insights</span></button>
+    <button class="snav" data-p="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg><span class="txt">Settings</span></button>
+    <div class="side-note">Runs in your browser.<br>Your progress stays there.<br><a href="index.html">← back to site</a></div>
   </nav>
 
   <main class="main">
 
     <!-- ============ PLAY ============ -->
     <div class="panel on" id="panel-play">
-      <div class="panel-head"><h1>Play the computer</h1><p>Pick a rival, a clock and a variant — then fight.</p></div>
+      <div class="panel-head"><h1>Play</h1><p>Against a bot or a friend. Pick a clock and a variant, then fight.</p></div>
       <div id="play-setup">
         <div class="card">
-          <div class="setup-label" style="margin-top:0">Choose your opponent</div>
-          <div class="bots-grid" id="bots-grid"></div>
-          <div class="setup-label">Time control</div>
-          <div class="opt-row" id="tc-row"></div>
-          <div class="setup-label">Your color</div>
+          <div class="setup-label" style="margin-top:0">Play against</div>
+          <div class="opt-row" id="mode-row"></div>
+          <div id="bot-pick"><div class="setup-label">Choose your opponent</div>
+          <div class="bots-grid" id="bots-grid"></div></div>
+          <div id="tc-pick"><div class="setup-label">Time control</div>
+          <div class="opt-row" id="tc-row"></div></div>
+          <div id="color-pick"><div class="setup-label">Your color</div>
           <div class="opt-row" id="color-row">
             <button class="opt sel" data-v="w">White</button>
             <button class="opt" data-v="b">Black</button>
             <button class="opt" data-v="r">Random</button>
-          </div>
+          </div></div>
           <div class="setup-label">Variant</div>
           <div class="opt-row" id="var-row">
             <button class="opt sel" data-v="standard">Standard</button>
@@ -424,10 +448,13 @@ button{font-family:var(--font-body)}
               <div class="game-btns" style="margin-top:12px">
                 <button class="btn btn-ghost btn-sm" id="btn-hint">Hint</button>
                 <button class="btn btn-ghost btn-sm" id="btn-flip">Flip</button>
+                <button class="btn btn-ghost btn-sm" id="btn-draw" style="display:none">Offer draw</button>
                 <button class="btn btn-ghost btn-sm" id="btn-resign">Resign</button>
                 <button class="btn btn-ghost btn-sm" id="btn-abort">New game</button>
               </div>
+              <div class="view-tgl"><button data-v="2d">2D</button><button data-v="3d">3D</button></div>
               <div class="coach-bubble" id="coach-bubble" style="display:none"></div>
+              <div class="friend-box" id="friend-box" style="display:none"></div>
             </div>
             <div class="card" id="postgame" style="display:none">
               <div class="setup-label" style="margin-top:0">Game over</div>
@@ -474,6 +501,7 @@ button{font-family:var(--font-body)}
             <div class="setup-label" style="margin-top:0">Current puzzle</div>
             <div style="font-size:13.5px;color:var(--ivory-dim)" id="puz-desc"></div>
             <button class="btn btn-ghost btn-sm" id="btn-puz-giveup" style="margin-top:12px">Give up</button>
+            <div class="view-tgl"><button data-v="2d">2D</button><button data-v="3d">3D</button></div>
           </div>
         </div>
       </div>
@@ -486,7 +514,7 @@ button{font-family:var(--font-body)}
         <div>
           <div class="rush-hud">
             <div class="timer" id="rush-timer">5:00</div>
-            <div class="strikes" id="rush-strikes"><span>✗</span><span>✗</span><span>✗</span></div>
+            <div class="strikes" id="rush-strikes"><span>×</span><span>×</span><span>×</span></div>
             <div style="margin-left:auto" class="puz-meta"><div class="big-num" id="rush-score">0</div><div class="lbl">score</div></div>
           </div>
           <div id="board-rush"></div>
@@ -515,7 +543,7 @@ button{font-family:var(--font-body)}
           </div>
           <div class="rush-hud">
             <div class="timer" id="bat-timer">3:00</div>
-            <div class="strikes" id="bat-strikes"><span>✗</span><span>✗</span><span>✗</span></div>
+            <div class="strikes" id="bat-strikes"><span>×</span><span>×</span><span>×</span></div>
           </div>
           <div id="board-battle"></div>
           <div class="puz-feedback" id="bat-feedback"></div>
@@ -660,6 +688,10 @@ button{font-family:var(--font-body)}
       <div class="card">
         <div class="setup-label" style="margin-top:0">Piece style</div>
         <div class="pieceset-row" id="pieceset-row"></div>
+        <div class="setup-label">Board</div>
+        <div class="view-tgl"><button data-v="2d">2D</button><button data-v="3d">3D</button></div>
+        <div class="setup-label">Sound <span id="vol-n"></span></div>
+        <input type="range" id="vol" min="0" max="100" aria-label="Sound volume">
         <div class="setup-label">Board theme</div>
         <div class="swatch-row" id="swatch-row"></div>
         <div style="margin-top:22px;font-size:11.5px;color:var(--ivory-faint)">Piece artwork: “cburnett” (Colin M. L. Burnett) and “Merida” sets, via lichess — freely licensed.</div>
@@ -703,9 +735,10 @@ button{font-family:var(--font-body)}
     </div>
     <div id="rev-done" style="display:none">
       <div style="display:flex;gap:30px;align-items:baseline;margin-bottom:12px">
-        <div><div class="acc-big" id="rev-acc-me">—</div><div class="lbl" style="font-size:11px;color:var(--ivory-faint)">YOUR ACCURACY</div></div>
-        <div><div class="acc-big" id="rev-acc-opp" style="color:var(--ivory-dim)">—</div><div class="lbl" style="font-size:11px;color:var(--ivory-faint)">OPPONENT</div></div>
+        <div><div class="acc-big" id="rev-acc-me">—</div><div class="lbl" style="font-size:11px;color:var(--ivory-faint)">Your accuracy</div></div>
+        <div><div class="acc-big" id="rev-acc-opp" style="color:var(--ivory-dim)">—</div><div class="lbl" style="font-size:11px;color:var(--ivory-faint)">Opponent</div></div>
       </div>
+      <canvas id="rev-graph" class="adv"></canvas>
       <div class="rev-list" id="rev-list"></div>
       <p id="rev-coach-note" style="margin-top:12px;font-size:12px"></p>
     </div>
@@ -717,21 +750,29 @@ button{font-family:var(--font-body)}
   <div class="modal" style="max-width:520px">
     <h3 id="rp-title">Replay</h3>
     <div id="board-replay" style="max-width:420px;margin:0 auto"></div>
-    <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;align-items:center">
+    <canvas id="rp-graph" class="adv" style="display:none"></canvas>
+    <p id="rp-note" style="margin:10px 0 0;text-align:center"></p>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;align-items:center;flex-wrap:wrap">
       <button class="btn btn-ghost btn-sm" id="rp-start">⏮</button>
       <button class="btn btn-ghost btn-sm" id="rp-prev">◀</button>
       <span id="rp-pos" style="font-size:13px;color:var(--ivory-dim);min-width:70px;text-align:center">0 / 0</span>
       <button class="btn btn-ghost btn-sm" id="rp-next">▶</button>
       <button class="btn btn-ghost btn-sm" id="rp-end">⏭</button>
-      <button class="btn btn-ghost btn-sm" id="rp-close" style="margin-left:12px">Close</button>
+      <button class="btn btn-ghost btn-sm" id="rp-review">Review</button>
+      <button class="btn btn-ghost btn-sm" id="rp-pgn">Copy PGN</button>
+      <button class="btn btn-ghost btn-sm" id="rp-close">Close</button>
     </div>
   </div>
 </div>
 
 <div id="toast"></div>
 
-<script src="engine.js?v=7"></script>
-<script src="puzzles.js?v=7"></script>
-<script src="app.js?v=9"></script>
+<script src="engine.js?v=8"></script>
+<script src="puzzles.js?v=8"></script>
+<script src="puzzles-games.js?v=2"></script>
+<script src="sound.js?v=2"></script>
+<script src="app.js?v=11"></script>
+<script src="friend.js?v=2"></script>
+<script type="module" src="board3d.js?v=2"></script>
 </body>
 </html>

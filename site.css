@@ -236,7 +236,7 @@ em { font-style: italic; }
 .grades li { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border: 1px solid rgba(239,233,220,.18); border-radius: 2px; font-weight: 600; font-size: 14px; }
 .grades i { font-style: normal; font-family: var(--mono); font-size: 12px; min-width: 30px; height: 26px; display: grid; place-items: center; border-radius: 2px; color: #fff; }
 .g-best i { background: #5d9e3c; } .g-exc i { background: #86b04a; } .g-good i { background: #7f8f6c; }
-.g-inacc i { background: #d9a52c; } .g-mist i { background: #e0782b; } .g-blun i { background: var(--check); }
+.g-inacc i { background: #d9a52c; color: #16150f; } .g-mist i { background: #e0782b; color: #16150f; } .g-blun i { background: var(--check); }
 .review-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 1px solid rgba(239,233,220,.15); padding-top: 26px; }
 .review-cols h3 { font-family: var(--display); font-weight: 700; font-size: 24px; margin-bottom: 6px; }
 .review-cols p { color: var(--bone-dim); font-size: 15px; }
@@ -312,3 +312,21 @@ em { font-style: italic; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .rise, .rv { opacity: 1; transform: none; }
 }
+
+/* small print: sentences in the reading type, no shouting capitals, readable size and contrast */
+:root { --muted: #59544a; }
+.notation, .facts dt, .tc-kind, .mode-kicker, .drills small, .theme small, .plate-idx { font-family: var(--body); text-transform: none; letter-spacing: 0; font-size: 14px; }
+.facts dt { font-size: 14px; }
+.sec-head .notation { font-family: var(--display); font-style: italic; font-size: 20px; }
+/* lists are held together by space; only the ladder keeps its score-sheet lines */
+.tc-row, .variants li, .drills li, .hood-list li { border-bottom: 0; }
+.ladder li { border-bottom: 0; padding: 9px 0; }
+.sec { border-bottom: 0; }
+.panel { border-top: 0; padding-top: 0; }
+.modes { border-top: 0; } .mode + .mode { border: 0; }
+.review-cols { border-top: 0; }
+.btn { border-radius: 4px; } .chip { border-radius: 999px; }
+.strikes i svg { display: block; }
+.ladder .face { background: var(--sq-d); } .ladder .face img { width: 30px; height: 30px; }
+.chip, .ladder .elo { font-family: var(--body); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.grades i, .theme small { font-family: var(--body); font-size: 14px; }

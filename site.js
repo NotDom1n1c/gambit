@@ -48,16 +48,16 @@
 
   /* ---------------- bot ladder ---------------- */
   const BOTS = [
-    ["♙", "Martin", "friendly beginner", 350], ["♗", "Anna", "casual player", 600], ["♘", "Noor", "solid improver", 850],
-    ["♕", "Coach", "explains its moves", 1000], ["♖", "Isla", "positional grinder", 1150], ["☻", "Pixel", "streamer bot", 1300],
-    ["♞", "Viktor", "attacking maniac", 1450], ["♛", "Sofia", "tournament regular", 1750], ["♚", "Maximus", "no mercy given", 2100],
-    ["★", "GM Nova", "celebrity bot", 2350]
+    ["wP", "Martin", "friendly beginner", 350], ["wB", "Anna", "casual player", 600], ["wN", "Noor", "solid improver", 850],
+    ["wQ", "Coach", "explains its moves", 1000], ["wR", "Isla", "positional grinder", 1150], ["bB", "Pixel", "streamer bot", 1300],
+    ["bN", "Viktor", "attacking maniac", 1450], ["bQ", "Sofia", "tournament regular", 1750], ["bK", "Maximus", "no mercy given", 2100],
+    ["wK", "GM Nova", "celebrity bot", 2350]
   ];
   const ladder = $("ladder");
   BOTS.forEach(([face, name, desc, elo], i) => {
     const li = document.createElement("li");
     if (elo >= 2000) li.classList.add("hot");
-    li.innerHTML = `<span class="face">${face}</span><span class="who"><b>${name}</b><span>${desc}</span></span>` +
+    li.innerHTML = `<span class="face"><img src="pieces/cburnett/${face}.svg" alt=""></span><span class="who"><b>${name}</b><span>${desc}</span></span>` +
       `<span class="bar"><i style="width:${(elo / 2400 * 100).toFixed(1)}%;transition-delay:${i * 60}ms"></i></span><span class="elo">${elo}</span>`;
     ladder.appendChild(li);
   });

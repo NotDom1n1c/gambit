@@ -4,3 +4,6 @@ deploy
 Dockerfile
 .dockerignore
 README.md
+.vibecheck*
+DESIGN.md
+tools

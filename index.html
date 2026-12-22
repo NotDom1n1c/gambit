@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GAMBIT — chess without the noise</title>
-<meta name="description" content="Play ten bots from 350 to 2350 Elo, solve 122 verified puzzles, drill endgames and review your games. Its own chess engine, running entirely in your browser. No account, no ads.">
+<meta name="description" content="Play ten bots or a friend on a 3D board, solve 680 verified puzzles, drill endgames and review your games. Its own chess engine, running entirely in your browser. No account, no ads.">
 <link rel="icon" href="pieces/cburnett/wN.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,900;1,6..96,500;1,6..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -39,8 +39,8 @@
       <p class="notation rise" style="--d:0"><span class="dot"></span>1. e4 &nbsp;·&nbsp; your move</p>
       <h1 class="rise" style="--d:1">Chess,<br>without the <em>noise.</em></h1>
       <p class="hero-sub rise" style="--d:2">
-        Ten bots from beginner to grandmaster strength, 122 hand-checked puzzles, endgame drills
-        and a full game review. Built on its own chess engine and running entirely in your browser.
+        Ten bots, live games with a friend by link, 680 verified puzzles, endgame drills
+        and a full game review, on a 3D board where captured pieces really get knocked over. Built on its own chess engine and running entirely in your browser.
         No account, no ads, nothing to install.
       </p>
       <div class="hero-cta rise" style="--d:3">
@@ -66,7 +66,7 @@
   <dl class="facts">
     <div><dt>bots</dt><dd>10</dd></div>
     <div><dt>Elo range</dt><dd>350–2350</dd></div>
-    <div><dt>verified puzzles</dt><dd>122</dd></div>
+    <div><dt>verified puzzles</dt><dd>680</dd></div>
     <div><dt>variants</dt><dd>4</dd></div>
     <div><dt>accounts needed</dt><dd>0</dd></div>
   </dl>
@@ -84,7 +84,7 @@
       <p class="notation">Play</p>
       <h2>Pick an opponent.<br><em>Any strength.</em></h2>
     </div>
-    <p class="lede">Ten bots with their own personality, all driven by the same engine at different depths and levels of randomness. Start at 350 and climb.</p>
+    <p class="lede">Ten bots with their own personality, from careless beginner to a top bot that thinks more than ten moves deep. Start at 350 and climb.</p>
   </div>
 
   <div class="play-grid">
@@ -98,6 +98,14 @@
         <div class="tc-row"><span class="tc-kind">Blitz</span><span class="chip">3|0</span><span class="chip">5|0</span><span class="chip">5|3</span><span class="chip">10|0</span></div>
         <div class="tc-row"><span class="tc-kind">Rapid</span><span class="chip">15|10</span></div>
         <div class="tc-row"><span class="tc-kind">Relaxed</span><span class="chip">Casual · no clock</span></div>
+      </div>
+      <div class="panel">
+        <h3>Play a friend</h3>
+        <ul class="variants">
+          <li><b>Live</b><span>Send a link, paste the reply code, and the two browsers talk to each other directly.</span></li>
+          <li><b>By link</b><span>The whole game sits inside the link. Move, send it back, take a week if you like.</span></li>
+          <li><b>Same screen</b><span>One board, two people.</span></li>
+        </ul>
       </div>
       <div class="panel">
         <h3>Four ways to play</h3>
@@ -120,7 +128,7 @@
       <p class="notation">Puzzles</p>
       <h2>Tactics that <em>fight back.</em></h2>
     </div>
-    <p class="lede">All 122 puzzles are verified with the engine, and the next one is picked close to your rating. Try one right here.</p>
+    <p class="lede">All 680 puzzles are verified with the engine, and the next one is picked close to your rating. Try one right here.</p>
   </div>
 
   <div class="puzzle" id="puzzle">
@@ -150,7 +158,7 @@
       <span class="mode-kicker">5:00 · 3 strikes</span>
       <h3>Puzzle Rush</h3>
       <p>Five minutes, puzzles get harder as you climb. Three wrong answers and the run is over.</p>
-      <div class="strikes" aria-hidden="true"><i class="hit">✕</i><i class="hit">✕</i><i>✕</i></div>
+      <div class="strikes" aria-hidden="true"><i class="hit"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 2l8 8M10 2l-8 8"/></svg></i><i class="hit"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 2l8 8M10 2l-8 8"/></svg></i><i><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 2l8 8M10 2l-8 8"/></svg></i></div>
     </article>
     <article class="mode">
       <span class="mode-kicker">3:00 · head to head</span>
@@ -216,9 +224,9 @@
       <p class="small">Example: a blunder on move 23 swings the game, then a missed defence decides it.</p>
     </div>
     <ul class="grades">
-      <li class="g-best"><i>★</i>Best</li>
+      <li class="g-best"><i><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.200 4.900 1.400 7.100L12 18l-6.200 3.500 1.400-7.100L2 9.500l7-.9z"/></svg></i>Best</li>
       <li class="g-exc"><i>!</i>Excellent</li>
-      <li class="g-good"><i>✓</i>Good</li>
+      <li class="g-good"><i><svg viewBox="0 0 12 12" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1.500 6.500l3 3 6-7"/></svg></i>Good</li>
       <li class="g-inacc"><i>?!</i>Inaccuracy</li>
       <li class="g-mist"><i>?</i>Mistake</li>
       <li class="g-blun"><i>??</i>Blunder</li>
@@ -276,8 +284,8 @@
   <a href="app.html">Open the app →</a>
 </footer>
 
-<script src="engine.js?v=7"></script>
-<script src="site.js?v=3"></script>
-<script type="module" src="piece3d.js?v=6"></script>
+<script src="engine.js?v=9"></script>
+<script src="site.js?v=4"></script>
+<script type="module" src="piece3d.js?v=7"></script>
 </body>
 </html>
